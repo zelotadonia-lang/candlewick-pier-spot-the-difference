@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Ferry at Candlewick Pier — spot the difference</title>
+<meta name="description" content="A spot-the-difference game across one evening on a small pier: the last ferry, a coffee stall at closing time, the night market after rain, and the lighthouse keeper's kitchen at dawn.">
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <h1>Last Ferry at Candlewick Pier</h1>
+      <p id="place-line">Candlewick Pier, 6:40 pm</p>
+    </div>
+    <div id="hud" aria-label="Game status">
+      <div class="chip chip-left">
+        <span class="chip-label">still to find</span>
+        <span id="left-count" class="chip-value">7</span>
+      </div>
+      <div class="chip">
+        <span class="chip-label">time</span>
+        <span id="time-count" class="chip-value">1:35</span>
+      </div>
+      <div class="chip">
+        <span class="chip-label">score</span>
+        <span id="score-count" class="chip-value">0</span>
+      </div>
+      <div class="chip">
+        <span class="chip-label">streak</span>
+        <span id="streak-count" class="chip-value">0</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="timebar" aria-hidden="true"><div id="timebar-fill"></div></div>
+
+  <section id="stage">
+    <canvas id="board" width="1740" height="654"
+      aria-label="Two near-identical pictures side by side. Click a difference on either picture, or move the ring with the arrow keys and press Enter."></canvas>
+
+    <div id="overlay">
+      <div id="overlay-card">
+        <h2 id="overlay-title">Last Ferry at Candlewick Pier</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-actions"></div>
+        <div id="level-picker" aria-label="Choose a scene"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <p id="message" role="status" aria-live="polite">Click a difference on either picture.</p>
+    <div id="buttons">
+      <button id="hint-button" type="button">Hint <span id="hint-count">(3)</span></button>
+      <button id="pause-button" type="button">Pause</button>
+      <button id="restart-button" type="button">Restart scene</button>
+      <button id="mute-button" type="button" aria-pressed="false">Sound on</button>
+    </div>
+  </footer>
+  <p id="keys-line">Mouse: click either picture. Keyboard: arrows move the ring, Tab switches picture, Enter marks, H hint, P pause, R restart, M sound.</p>
+</main>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
